@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen — Real-ESRGAN Image Upscaler</title>
+<meta name="description" content="Upscayl-style AI upscaling in your browser with Real-ESRGAN. Private: images never leave your device.">
+<style>
+:root{--bg:#0b0816;--p1:#7c3aed;--p2:#a855f7;--p3:#d946ef;--tx:#f4f0ff;--mu:#a59cc4;--bd:rgba(168,85,247,.22);--pn:rgba(28,20,52,.72)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55;overflow-x:hidden}
+.aur{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 15% 10%,#7c3aed55,transparent 70%),radial-gradient(700px 500px at 90% 90%,#d946ef33,transparent 70%),radial-gradient(500px 400px at 70% 20%,#4c1d9566,transparent 70%);animation:aur 16s ease-in-out infinite alternate}
+@keyframes aur{to{transform:scale(1.15) translate(-30px,20px);filter:hue-rotate(18deg)}}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 50px}
+nav{display:flex;align-items:center;gap:10px;margin-bottom:26px;animation:up .6s both}
+.lg{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--p1),var(--p3));display:grid;place-items:center;box-shadow:0 0 24px #a855f788;animation:pulse 3s infinite}
+@keyframes pulse{50%{box-shadow:0 0 38px #d946efaa}}
+nav b{font-size:1.15rem;letter-spacing:.04em}nav span{color:var(--mu);font-size:.85rem;margin-left:auto}
+.app{display:grid;grid-template-columns:340px 1fr;gap:18px}
+@media(max-width:860px){.app{grid-template-columns:1fr}}
+.panel{background:var(--pn);border:1px solid var(--bd);border-radius:20px;padding:20px;backdrop-filter:blur(16px);animation:up .7s both}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.step{margin-bottom:20px}
+.step h3{margin:0 0 9px;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);display:flex;gap:8px;align-items:center}
+.step h3 i{font-style:normal;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--p3));color:#fff;display:grid;place-items:center;font-size:.7rem}
+.pick{width:100%;border:1.5px dashed var(--bd);background:rgba(124,58,237,.07);color:var(--tx);border-radius:14px;padding:18px 10px;cursor:pointer;font:inherit;transition:.25s}
+.pick:hover,.pick.over{border-color:var(--p2);background:rgba(168,85,247,.16);transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--p2)}
+.pick small{display:block;color:var(--mu)}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.04);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font:inherit;transition:.2s}
+.opt small{display:block;color:var(--mu);font-size:.76rem}
+.opt:hover{border-color:var(--p2);transform:translateX(3px)}
+.opt.on{background:linear-gradient(135deg,#7c3aed55,#d946ef33);border-color:var(--p2);box-shadow:0 0 0 1px var(--p2) inset}
+.seg{display:flex;gap:6px}.seg .opt{margin:0;text-align:center}
+.go{width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:700;font-size:1rem;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--p1),var(--p2),var(--p3));background-size:200% 100%;transition:.3s;animation:flow 5s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+.go:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 36px -10px var(--p2)}
+.go:disabled{opacity:.45;cursor:not-allowed;animation:none}
+.go.ghost{background:transparent;border:1px solid var(--p2);margin-top:10px;animation:none}
+.stage{min-height:480px;display:flex;flex-direction:column;justify-content:center}
+.empty{text-align:center;color:var(--mu)}
+.empty svg{width:70px;height:70px;stroke:var(--p2);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.cmp{position:relative;margin:0 auto;width:100%;border-radius:14px;overflow:hidden;user-select:none;touch-action:none;cursor:ew-resize;background:repeating-conic-gradient(#ffffff0c 0 25%,transparent 0 50%) 0 0/18px 18px}
+.cmp img{display:block;width:100%;height:auto}
+#bf{position:absolute;inset:0;height:100%;clip-path:inset(0 50% 0 0)}
+.tag{position:absolute;top:10px;padding:3px 11px;border-radius:99px;background:rgba(11,8,22,.75);font-size:.72rem;z-index:2;border:1px solid var(--bd)}
+#hd{position:absolute;top:0;bottom:0;left:50%;width:3px;background:linear-gradient(var(--p2),var(--p3));z-index:3;box-shadow:0 0 16px var(--p2)}
+#hd::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--p3));color:#fff;display:grid;place-items:center;box-shadow:0 0 20px var(--p2)}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--mu);font-size:.82rem;margin-top:12px}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;border:1px solid var(--bd);background:rgba(168,85,247,.14);color:#e9d5ff}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:16px;display:none}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--p1),var(--p3),var(--p1));background-size:200% 100%;animation:flow 1.2s linear infinite;transition:width .25s}
+#st{color:var(--mu);font-size:.86rem;margin-top:10px;min-height:1.3em}
+.err{color:#fda4af}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="aur"></div>
+<div class="wrap">
+<nav><div class="lg">✦</div><b>LUMEN</b><span>Real-ESRGAN · runs in your browser</span></nav>
+<div class="app">
+  <aside class="panel">
+    <div class="step"><h3><i>1</i>Select image</h3>
+      <button class="pick" id="pick"><b>Choose or drop an image</b><small>JPG · PNG · WebP</small></button>
+      <input type="file" id="file" accept="image/*" class="hide"></div>
+    <div class="step"><h3><i>2</i>AI model</h3><div id="md">
+      <button class="opt on" data-v="RealESRGAN_x4plus.onnx" data-heavy="1">Real-ESRGAN x4+<small>Best quality for photos · 64 MB</small></button>
+      <button class="opt" data-v="realesr-general-x4v3.onnx">General v3 (Fast)<small>Great for everyday images · 5 MB</small></button>
+      <button class="opt" data-v="RealESRGAN_x4plus_anime_6B.onnx" data-heavy="1">Anime / Illustration<small>Clean lines, flat colors</small></button></div></div>
+    <div class="step"><h3><i>3</i>Scale</h3><div class="seg" id="sc"><button class="opt" data-v="2">2×</button><button class="opt" data-v="3">3×</button><button class="opt on" data-v="4">4×</button></div></div>
+    <div class="step"><h3><i>4</i>Save as</h3><div class="seg" id="fm"><button class="opt on" data-v="image/png">PNG</button><button class="opt" data-v="image/jpeg">JPG</button><button class="opt" data-v="image/webp">WebP</button></div></div>
+    <button class="go" id="go" disabled>✦ Upscale</button>
+    <button class="go ghost" id="dl" disabled>Download result</button>
+  </aside>
+  <section class="panel stage">
+    <div class="empty" id="empty"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m21 15-5-5L5 21"/></svg><p>Your image preview will appear here.<br>Pick a photo to get started.</p></div>
+    <div id="view" class="hide">
+      <div class="cmp" id="cmp"><img id="af" alt="Upscaled"><img id="bf" alt="Original"><span class="tag" style="left:10px">Original</span><span class="tag" style="right:10px">Upscaled</span><div id="hd"></div></div>
+      <div class="meta"><span id="m1"></span><span id="m2"></span><span id="dev" class="badge hide"></span></div>
+    </div>
+    <div class="bar" id="bar"><i id="bi"></i></div><div id="st"></div>
+  </section>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.webgpu.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const HF='https://huggingface.co/relax123666/clearpic-models/resolve/main/';
+const MAX_OUT=36e6, sess={};
+const opt={md:'RealESRGAN_x4plus.onnx',sc:4,fm:'image/png'};
+let img=null,name='image',blob=null,busy=false;
+if(window.ort) ort.env.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
+
+for(const [id,k] of [['md','md'],['sc','sc'],['fm','fm']]) $(id).onclick=e=>{
+  const b=e.target.closest('.opt'); if(!b) return;
+  [...$(id).querySelectorAll('.opt')].forEach(x=>x.classList.toggle('on',x===b)); opt[k]=id==='sc'?+b.dataset.v:b.dataset.v;
+};
+
+const pick=$('pick'),file=$('file');
+pick.onclick=()=>file.click(); file.onchange=()=>take(file.files[0]);
+pick.ondragover=e=>{e.preventDefault();pick.classList.add('over')};
+pick.ondragleave=()=>pick.classList.remove('over');
+pick.ondrop=e=>{e.preventDefault();pick.classList.remove('over');take(e.dataTransfer.files[0])};
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();if(e.target!==pick)take(e.dataTransfer.files[0])});
+
+function take(f){
+  if(!f||!f.type.startsWith('image/')||busy) return; name=f.name.replace(/\.[^.]+$/,'');
+  const i=new Image(); i.onload=()=>{
+    img=i;blob=null;$('af').src=$('bf').src=i.src;$('empty').classList.add('hide');$('view').classList.remove('hide');
+    $('cmp').style.maxWidth=`calc(62vh * ${i.naturalWidth/i.naturalHeight})`;setPos(50);
+    $('m1').textContent=`Original ${i.naturalWidth}×${i.naturalHeight}`;$('m2').textContent='';
+    $('go').disabled=false;$('dl').disabled=true;msg('');
+  }; i.src=URL.createObjectURL(f);
+}
+
+// compare slider
+const cmp=$('cmp');let drag=false;
+function setPos(p){p=Math.max(0,Math.min(100,p));$('bf').style.clipPath=`inset(0 ${100-p}% 0 0)`;$('hd').style.left=p+'%'}
+const mv=e=>{if(!drag)return;const r=cmp.getBoundingClientRect();setPos((e.clientX-r.left)/r.width*100)};
+cmp.onpointerdown=e=>{drag=true;mv(e)};addEventListener('pointerup',()=>drag=false);addEventListener('pointermove',mv);
+
+const msg=(t,err)=>{$('st').textContent=t;$('st').className=err?'err':''};
+const prog=p=>$('bi').style.width=Math.round(p*100)+'%';
+const tick=()=>new Promise(r=>setTimeout(r,0));
+
+// model loading: local /models/ first, then Hugging Face; cached after the first download
+async function fetchBuf(url,onp){
+  const r=await fetch(url); if(!r.ok||(r.headers.get('content-type')||'').includes('text/html')) throw new Error('not found');
+  const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),ch=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;if(tot)onp(got/tot)}
+  return new Blob(ch).arrayBuffer();
+}
+async function getSession(file){
+  if(sess[file]) return sess[file];
+  let buf=null,cache=null;
+  try{cache=await caches.open('lumen-models');const hit=await cache.match('/m/'+file);if(hit) buf=await hit.arrayBuffer()}catch(e){}
+  if(!buf){
+    for(const url of ['/models/'+file,HF+file]){
+      try{ $('bar').style.display='block'; buf=await fetchBuf(url,p=>{prog(p);msg(`Downloading model… ${Math.round(p*100)}%`)}); break }catch(e){}
+    }
+    if(!buf) throw new Error('Could not download the model. Put '+file+' in a /models folder in your repo.');
+    try{cache&&await cache.put('/m/'+file,new Response(buf.slice(0)))}catch(e){}
+  }
+  msg('Starting AI engine…'); await tick();
+  const s=await ort.InferenceSession.create(buf,{executionProviders:['webgpu','wasm'],graphOptimizationLevel:'all'});
+  sess[file]=s; return s;
+}
+
+async function upscale(s,src,tile,onp){
+  const w=src.width,h=src.height,S=4,P=14,sc=src.getContext('2d');
+  const out=document.createElement('canvas');out.width=w*S;out.height=h*S;const oc=out.getContext('2d');
+  const nx=Math.ceil(w/tile),ny=Math.ceil(h/tile),total=nx*ny;let n=0;
+  for(let ty=0;ty<ny;ty++)for(let tx=0;tx<nx;tx++){
+    const x0=tx*tile,y0=ty*tile,tw=Math.min(tile,w-x0),th=Math.min(tile,h-y0);
+    const sx=Math.max(0,x0-P),sy=Math.max(0,y0-P),ex=Math.min(w,x0+tw+P),ey=Math.min(h,y0+th+P),iw=ex-sx,ih=ey-sy;
+    const d=sc.getImageData(sx,sy,iw,ih).data,pl=iw*ih,f=new Float32Array(3*pl);
+    for(let i=0;i<pl;i++){f[i]=d[i*4]/255;f[pl+i]=d[i*4+1]/255;f[2*pl+i]=d[i*4+2]/255}
+    const res=await s.run({input:new ort.Tensor('float32',f,[1,3,ih,iw])});
+    const o=res.output.data,ow=iw*S,oh=ih*S,opl=ow*oh,cx=(x0-sx)*S,cy=(y0-sy)*S,cw=tw*S,ch=th*S;
+    const id=oc.createImageData(cw,ch),od=id.data;
+    for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){
+      const si=(cy+y)*ow+cx+x,di=(y*cw+x)*4;
+      od[di]=o[si]*255;od[di+1]=o[opl+si]*255;od[di+2]=o[2*opl+si]*255;od[di+3]=255;
+    }
+    oc.putImageData(id,x0*S,y0*S); res.output.dispose&&res.output.dispose();
+    onp(++n/total); await tick();
+  }
+  return out;
+}
+
+$('go').onclick=async()=>{
+  if(!img||busy) return; busy=true;$('go').disabled=true;$('dl').disabled=true;msg('');prog(0);
+  try{
+    const heavy=document.querySelector('#md .on').dataset.heavy==='1';
+    let w=img.naturalWidth,h=img.naturalHeight,note='';
+    if(w*h*16>MAX_OUT){const k=Math.sqrt(MAX_OUT/(16*w*h));w=Math.floor(w*k);h=Math.floor(h*k);note=' · input reduced to fit browser memory'}
+    const src=document.createElement('canvas');src.width=w;src.height=h;const c=src.getContext('2d');
+    c.fillStyle='#fff';c.fillRect(0,0,w,h);c.imageSmoothingQuality='high';c.drawImage(img,0,0,w,h);
+    const s=await getSession(opt.md);
+    
+    $('dev').textContent=(navigator.gpu?'GPU accelerated':'CPU mode');$('dev').classList.remove('hide');
+    $('bar').style.display='block';prog(0);const t0=performance.now();
+    let out=await upscale(s,src,heavy?96:128,p=>{prog(p);msg(`Upscaling… ${Math.round(p*100)}%`)});
+    if(opt.sc<4){ // Upscayl-style: run the 4x model, then downsample to the chosen scale
+      const f=document.createElement('canvas');f.width=Math.round(w*opt.sc);f.height=Math.round(h*opt.sc);
+      const x=f.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(out,0,0,f.width,f.height);out=f;
+    }
+    blob=await new Promise(r=>out.toBlob(r,opt.fm,.95));
+    $('af').src=URL.createObjectURL(blob);$('m2').textContent=`Upscaled ${out.width}×${out.height}`;
+    msg(`Done in ${((performance.now()-t0)/1000).toFixed(1)}s${note}`);prog(1);setTimeout(()=>$('bar').style.display='none',600);
+    $('dl').disabled=false;setPos(50);
+  }catch(e){console.error(e);msg(e.message||'Something went wrong. Try the Fast model or a smaller image.',true);$('bar').style.display='none'}
+  busy=false;$('go').disabled=false;
+};
+$('dl').onclick=()=>{
+  if(!blob) return;const ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[blob.type]||'png';
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${name}-upscaled-${opt.sc}x.${ext}`;a.click();
+};
+</script>
+</body>
+</html>
