@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumen — AI Image Upscaler</title>
 <meta name="description" content="Upscayl-style AI upscaling with Real-ESRGAN, running privately in your browser.">
-<meta name="theme-color" content="#09061a">
+<meta name="theme-color" content="#000">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#09061a;--p1:#7c3aed;--p2:#a855f7;--p3:#e879f9;--tx:#f5f1ff;--mu:#a79fc7;--bd:rgba(196,160,255,.16);--gl:rgba(24,17,48,.62);--ez:cubic-bezier(.22,.9,.28,1)}
+:root{--bg:#000;--p1:#6d28d9;--p2:#8b5cf6;--p3:#c4b5fd;--tx:#f5f1ff;--mu:#a79fc7;--bd:rgba(167,139,250,.18);--gl:rgba(10,6,20,.78);--ez:cubic-bezier(.22,.9,.28,1)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
 .aur{position:fixed;inset:0;z-index:-1;overflow:hidden}
-.aur i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 22s ease-in-out infinite alternate}
+.aur i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.34;animation:drift 22s ease-in-out infinite alternate}
 .aur i:nth-child(1){width:560px;height:560px;background:#6d28d9;left:-160px;top:-180px}
-.aur i:nth-child(2){width:480px;height:480px;background:#c026d3;right:-140px;bottom:-160px;animation-delay:-8s;opacity:.35}
-.aur i:nth-child(3){width:380px;height:380px;background:#4f46e5;left:45%;top:35%;animation-delay:-14s;opacity:.28}
+.aur i:nth-child(2){width:480px;height:480px;background:#5b21b6;right:-140px;bottom:-160px;animation-delay:-8s;opacity:.3}
+.aur i:nth-child(3){width:380px;height:380px;background:#7c3aed;left:45%;top:35%;animation-delay:-14s;opacity:.18}
 @keyframes drift{to{transform:translate(90px,60px) scale(1.2)}}
 .wrap{max-width:1240px;margin:0 auto;padding:22px 18px 48px}
 nav{display:flex;align-items:center;gap:12px;margin-bottom:22px;animation:rise .7s var(--ez) both}
-.lg{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--p1),var(--p3));display:grid;place-items:center;font-size:18px;box-shadow:0 0 28px #a855f799,inset 0 1px 0 #fff5;animation:glow 4s ease-in-out infinite}
-@keyframes glow{50%{box-shadow:0 0 44px #e879f9aa,inset 0 1px 0 #fff5}}
+.lg{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--p1),var(--p3));display:grid;place-items:center;font-size:18px;box-shadow:0 0 28px #8b5cf699,inset 0 1px 0 #fff5;animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 44px #8b5cf6aa,inset 0 1px 0 #fff5}}
 nav b{font-size:1.2rem;letter-spacing:.08em}nav small{color:var(--mu)}
 .chip{margin-left:auto;padding:5px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--gl);font-size:.78rem;color:#e9d5ff;display:flex;align-items:center;gap:7px}
 .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
@@ -39,7 +39,7 @@ nav b{font-size:1.2rem;letter-spacing:.08em}nav small{color:var(--mu)}
 .opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.035);border:1px solid var(--bd);color:var(--tx);border-radius:13px;padding:10px 13px;margin-bottom:8px;cursor:pointer;font:inherit;font-weight:500;transition:.3s var(--ez)}
 .opt small{display:block;color:var(--mu);font-weight:400;font-size:.76rem}
 .opt:hover{border-color:var(--p2);transform:translateX(4px)}
-.opt.on{background:linear-gradient(135deg,#7c3aed66,#e879f933);border-color:var(--p2);box-shadow:0 8px 24px -12px var(--p2),inset 0 1px 0 #fff2}
+.opt.on{background:linear-gradient(135deg,#6d28d966,#8b5cf633);border-color:var(--p2);box-shadow:0 8px 24px -12px var(--p2),inset 0 1px 0 #fff2}
 .seg{display:flex;gap:6px}.seg .opt{margin:0;text-align:center;padding:9px 4px}.seg .opt:hover{transform:translateY(-2px)}
 input[type=range]{width:100%;accent-color:var(--p2);margin:10px 0 0}
 details{border:1px solid var(--bd);border-radius:13px;padding:10px 13px;margin-bottom:18px}
@@ -51,15 +51,15 @@ summary{cursor:pointer;color:var(--mu);font-size:.85rem}details .seg{margin-top:
 .btn.ghost{background:transparent;border:1px solid var(--bd);box-shadow:none;margin-top:9px;animation:none;font-weight:600}
 .btn.ghost:hover:not(:disabled){border-color:var(--p2);box-shadow:none}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}.row2 .btn{margin:0}
-.view{position:relative;height:min(62vh,620px);min-height:300px;border-radius:16px;overflow:hidden;background:repeating-conic-gradient(#ffffff0a 0 25%,transparent 0 50%) 0 0/20px 20px,#0d0922;border:1px solid var(--bd);touch-action:none;user-select:none;cursor:ew-resize}
+.view{position:relative;height:min(62vh,620px);min-height:300px;border-radius:16px;overflow:hidden;background:repeating-conic-gradient(#ffffff0a 0 25%,transparent 0 50%) 0 0/20px 20px,#05030a;border:1px solid var(--bd);touch-action:none;user-select:none;cursor:ew-resize}
 .view.zm{cursor:grab}.view.pan{cursor:grabbing}
 .zoom{position:absolute;transform-origin:0 0;will-change:transform}
 .zoom img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;image-rendering:auto}
 #bf{clip-path:inset(0 50% 0 0)}
 #hd{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:linear-gradient(var(--p2),var(--p3));box-shadow:0 0 14px var(--p2);transform:scaleX(calc(1 / var(--z,1)))}
 #hd b{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px;border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--p3));display:grid;place-items:center;box-shadow:0 0 22px var(--p2),inset 0 1px 0 #fff6;transform:scale(calc(1 / var(--z,1)));cursor:ew-resize;font-size:15px}
-.tag{position:absolute;top:12px;padding:3px 12px;border-radius:99px;background:rgba(9,6,26,.72);backdrop-filter:blur(8px);font-size:.72rem;border:1px solid var(--bd);z-index:2;pointer-events:none}
-.zc{position:absolute;right:12px;bottom:12px;display:flex;gap:4px;z-index:3;padding:4px;border-radius:12px;background:rgba(9,6,26,.72);backdrop-filter:blur(8px);border:1px solid var(--bd)}
+.tag{position:absolute;top:12px;padding:3px 12px;border-radius:99px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);font-size:.72rem;border:1px solid var(--bd);z-index:2;pointer-events:none}
+.zc{position:absolute;right:12px;bottom:12px;display:flex;gap:4px;z-index:3;padding:4px;border-radius:12px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);border:1px solid var(--bd)}
 .zc button{border:0;background:transparent;color:var(--tx);padding:5px 10px;border-radius:8px;cursor:pointer;font:inherit;font-size:.8rem;transition:.2s}.zc button:hover{background:#a855f744}
 .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mu);cursor:default}
 .empty svg{width:68px;height:68px;stroke:var(--p2);animation:bob 3.2s ease-in-out infinite}
@@ -70,16 +70,18 @@ summary{cursor:pointer;color:var(--mu);font-size:.85rem}details .seg{margin-top:
 .bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--p1),var(--p3),var(--p1));background-size:200% 100%;animation:flow 1.4s linear infinite;transition:width .35s var(--ez)}
 #st{display:flex;justify-content:space-between;color:var(--mu);font-size:.84rem;margin-top:8px}
 .q{display:flex;gap:10px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:thin}
-.q button{flex:none;position:relative;width:62px;height:62px;border-radius:14px;border:2px solid transparent;padding:0;cursor:pointer;background:#0d0922 center/cover;transition:.3s var(--ez);overflow:hidden}
+.q button{flex:none;position:relative;width:62px;height:62px;border-radius:14px;border:2px solid transparent;padding:0;cursor:pointer;background:#05030a center/cover;transition:.3s var(--ez);overflow:hidden}
 .q button:hover{transform:translateY(-3px)}.q button.on{border-color:var(--p2);box-shadow:0 0 18px -2px var(--p2)}
-.q button::after{content:"";position:absolute;right:5px;bottom:5px;width:11px;height:11px;border-radius:50%;background:#64748b;border:2px solid #0d0922}
+.q button::after{content:"";position:absolute;right:5px;bottom:5px;width:11px;height:11px;border-radius:50%;background:#64748b;border:2px solid #05030a}
 .q button.done::after{background:#4ade80}.q button.err::after{background:#fb7185}
 .q button.run::after{background:var(--p3);animation:pls 1s infinite}@keyframes pls{50%{transform:scale(1.5);opacity:.5}}
-#tt{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;padding:11px 20px;border-radius:14px;background:#1b1238f2;border:1px solid var(--p2);backdrop-filter:blur(14px);transition:.45s var(--ez);z-index:9;max-width:92vw;text-align:center;font-size:.9rem}
+#tt{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;padding:11px 20px;border-radius:14px;background:#0c0618f2;border:1px solid var(--p2);backdrop-filter:blur(14px);transition:.45s var(--ez);z-index:9;max-width:92vw;text-align:center;font-size:.9rem}
 #tt.on{transform:translate(-50%,0);opacity:1}#tt.er{border-color:#fb7185}
 .hide{display:none!important}
 :focus-visible{outline:2px solid var(--p3);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.aur::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(139,92,246,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 25%,#000 15%,transparent 72%)}
+#log{color:#fda4af;font-size:.8rem;margin-top:8px;word-break:break-word}
 </style>
 </head>
 <body>
@@ -92,13 +94,15 @@ summary{cursor:pointer;color:var(--mu);font-size:.85rem}details .seg{margin-top:
     <button class="pick" id="pick"><b>Choose or drop images</b><small>JPG · PNG · WebP · batch supported</small></button>
     <input type="file" id="file" accept="image/*" multiple class="hide"></div>
   <div class="step"><h3>2 · Model</h3><div id="md" data-k="md">
-    <button class="opt on" data-v="photo">Photo · Detailed<small>Real-ESRGAN x4+ · best texture · 34 MB</small></button>
+    <button class="opt on" data-v="auto">Auto · AI picks<small>Detects photo vs. illustration for you</small></button>
+    <button class="opt" data-v="photo">Photo · Detailed<small>Real-ESRGAN x4+ · best texture · 34 MB</small></button>
     <button class="opt" data-v="fast">Photo · Fast &amp; clean<small>General v3 · denoises · 5 MB</small></button>
     <button class="opt" data-v="art">Illustration · Anime<small>Crisp lines, flat colors · 9 MB</small></button></div></div>
   <div class="step hide" id="dnw"><h3>Denoise strength</h3><div class="seg" data-k="dn"><button class="opt" data-v="light">Light</button><button class="opt on" data-v="med">Medium</button><button class="opt" data-v="strong">Strong</button></div></div>
   <div class="step"><h3>3 · Scale</h3><div class="seg" data-k="sc"><button class="opt" data-v="2">2×</button><button class="opt" data-v="3">3×</button><button class="opt on" data-v="4">4×</button></div></div>
   <div class="step"><h3>4 · Save as</h3><div class="seg" data-k="fm"><button class="opt on" data-v="image/png">PNG</button><button class="opt" data-v="image/jpeg">JPG</button><button class="opt" data-v="image/webp">WebP</button></div>
     <div id="qw" class="hide"><input type="range" id="q" min="60" max="100" value="92" aria-label="Quality"><small style="color:var(--mu)">Quality <span id="qv">92</span>%</small></div></div>
+  <div class="step"><button class="opt" id="tta">✦ Enhanced quality<small>Runs the AI twice per tile and blends both results · 2× slower</small></button></div>
   <details><summary>Advanced</summary><div class="seg" data-k="tile"><button class="opt on" data-v="0">Auto</button><button class="opt" data-v="64">64</button><button class="opt" data-v="128">128</button><button class="opt" data-v="256">256</button></div><small style="color:var(--mu);display:block;margin-top:8px">Tile size. Lower it if your browser runs out of memory.</small></details>
   <button class="btn" id="go" disabled>✦ Upscale</button>
   <div class="row2"><button class="btn ghost" id="dl" disabled>Download</button><button class="btn ghost" id="dla" disabled>Download all</button></div>
@@ -112,6 +116,7 @@ summary{cursor:pointer;color:var(--mu);font-size:.85rem}details .seg{margin-top:
   </div>
   <div class="meta"><span id="m1"></span><span id="m2"></span></div>
   <div class="pg" id="pg"><div class="bar"><i id="bi"></i></div><div id="st"><span id="s1"></span><span id="s2"></span></div></div>
+  <div id="log"></div>
   <div class="q" id="q2"></div>
 </section>
 </div></div>
@@ -122,9 +127,10 @@ summary{cursor:pointer;color:var(--mu);font-size:.85rem}details .seg{margin-top:
 const $=id=>document.getElementById(id);
 const HF='https://huggingface.co/openpixels-app/browser-models/resolve/main/';
 const FILES={photo:'realesrgan_x4plus_w16.onnx',art:'realesrgan_x4plus_anime_6b_w16.onnx',light:'realesr_general_wdn_x4v3.onnx',med:'realesr_general_x4v3_dn50.onnx',strong:'realesr_general_x4v3.onnx'};
-const MAX_OUT=64e6, S={md:'photo',dn:'med',sc:4,fm:'image/png',tile:0}, sess={};
+const MAX_OUT=64e6, S={md:'auto',dn:'med',sc:4,fm:'image/png',tile:0,tta:false}, sess={};
+const NAMES={photo:'Photo · Detailed',fast:'Photo · Fast & clean',art:'Illustration'};
 let items=[],cur=-1,busy=false,z=1,tx=0,ty=0,pos=50,fw=0,fh=0;
-if(window.ort) ort.env.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
+if(window.ort){ort.env.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';ort.env.wasm.proxy=false}
 $('dev').textContent=navigator.gpu?'WebGPU ready':'CPU mode';
 
 let tT;const toast=(m,e)=>{const t=$('tt');t.textContent=m;t.className='on'+(e?' er':'');clearTimeout(tT);tT=setTimeout(()=>t.className='',e?5000:2600)};
@@ -135,6 +141,7 @@ document.querySelectorAll('[data-k]').forEach(g=>g.onclick=e=>{
   const v=b.dataset.v; S[g.dataset.k]=/^\d+$/.test(v)?+v:v;
   $('dnw').classList.toggle('hide',S.md!=='fast'); $('qw').classList.toggle('hide',S.fm==='image/png');
 });
+$('tta').onclick=e=>{S.tta=!S.tta;e.currentTarget.classList.toggle('on',S.tta)};
 $('q').oninput=e=>$('qv').textContent=e.target.value;
 
 // add images
@@ -161,7 +168,7 @@ function renderQ(){
 function select(i){
   cur=i;const it=items[i];$('bf').src=it.url;$('af').src=it.res||it.url;
   $('empty').classList.add('hide');['zm','t1','t2','zc'].forEach(x=>$(x).classList.remove('hide'));
-  $('t2').classList.toggle('hide',!it.res);$('m1').textContent=`Original ${it.w}×${it.h}`;$('m2').textContent=it.res?`Upscaled ${it.ow}×${it.oh}`:'';
+  $('t2').classList.toggle('hide',!it.res);$('m1').textContent=`Original ${it.w}×${it.h}`;$('m2').textContent=it.res?`Upscaled ${it.ow}×${it.oh} · ${NAMES[it.model]||''}${it.tta?' · enhanced':''}`:'';
   $('dl').disabled=!it.blob;z=1;tx=ty=0;pos=it.res?50:100;fit();renderQ();
 }
 
@@ -190,72 +197,110 @@ $('zc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.d
 addEventListener('resize',fit);
 function reveal(){const t0=performance.now(),a=pos;(function f(t){const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);pos=a+(50-a)*e;paint();if(k<1)requestAnimationFrame(f)})(t0)}
 
-// model loading: /models/ first, then Hugging Face; cached after first download
+// ---- AI engine ----
 async function fetchBuf(url,onp){
   const r=await fetch(url);if(!r.ok||(r.headers.get('content-type')||'').includes('text/html'))throw 0;
   const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),ch=[];let g=0;
   for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);g+=value.length;tot&&onp(g/tot)}
   return new Blob(ch).arrayBuffer();
 }
-async function getSession(f){
-  if(sess[f])return sess[f];let buf=null,cache=null;
+async function loadBuf(f){ // /models/ first, then Hugging Face; cached after first download
+  let buf=null,cache=null;
   try{cache=await caches.open('lumen-models');const h=await cache.match('/m/'+f);if(h)buf=await h.arrayBuffer()}catch(e){}
   if(!buf){
     for(const u of['/models/'+f,HF+f]){try{buf=await fetchBuf(u,p=>{prog(p);info('Downloading AI model…',Math.round(p*100)+'%')});break}catch(e){}}
     if(!buf)throw new Error('Could not download the model. Put '+f+' in a /models folder in your repo.');
     try{cache&&await cache.put('/m/'+f,new Response(buf.slice(0)))}catch(e){}
   }
-  info('Starting AI engine…','');await tick();
-  return sess[f]=await ort.InferenceSession.create(buf,{executionProviders:['webgpu','wasm'],graphOptimizationLevel:'all'});
+  return buf;
 }
-const tick=()=>new Promise(r=>setTimeout(r,0)),prog=p=>$('bi').style.width=Math.round(p*100)+'%',info=(a,b)=>{$('s1').textContent=a;$('s2').textContent=b};
+const mk=(b,e)=>ort.InferenceSession.create(b,{executionProviders:e,graphOptimizationLevel:'all'});
+async function getSession(f){
+  if(sess[f])return sess[f];
+  if(!window.ort)throw new Error('AI engine (onnxruntime-web) failed to load. Check your connection and reload.');
+  const buf=await loadBuf(f);info('Starting AI engine…','');await tick();
+  let eps=navigator.gpu?['webgpu']:['wasm'],s;
+  try{s=await mk(buf,eps)}catch(e){console.warn(e);eps=['wasm'];s=await mk(buf,eps)}
+  return sess[f]={s,buf,eps,cal:'',fixed:null};
+}
+const runRaw=async(E,f,w,h)=>{const r=await E.s.run({[E.s.inputNames[0]]:new ort.Tensor('float32',f,[1,3,h,w])});return r[E.s.outputNames[0]].data};
+async function inferSafe(E,f,w,h){ // falls back to CPU if WebGPU fails mid-way
+  for(;;){try{return await runRaw(E,f,w,h)}catch(e){
+    if(E.eps[0]!=='webgpu')throw e;E.eps=['wasm'];E.s=await mk(E.buf,['wasm']);$('dev').textContent='CPU mode';toast('WebGPU failed, switched to CPU')}}
+}
+async function calibrate(E,ts){ // finds a tile shape the model accepts (handles fixed-shape exports)
+  info('Warming up the AI…','');
+  for(let n=0;n<4;n++){
+    try{await runRaw(E,new Float32Array(3*ts.w*ts.h),ts.w,ts.h);return ts}
+    catch(e){
+      const m=String(e&&e.message||e),re=/index:\s*(\d+)\s*Got:\s*\d+\s*Expected:\s*(\d+)/g;let x,hit=false;
+      while((x=re.exec(m))){hit=true;if(+x[1]===2)ts={...ts,h:+x[2]};if(+x[1]===3)ts={...ts,w:+x[2]}}
+      if(hit){E.fixed=ts;continue}
+      if(E.eps[0]==='webgpu'){E.eps=['wasm'];E.s=await mk(E.buf,['wasm']);$('dev').textContent='CPU mode';toast('WebGPU failed, switched to CPU');continue}
+      throw e;
+    }
+  }
+  throw new Error('The AI model rejected every tile shape I tried.');
+}
 
-// tiled Real-ESRGAN inference, writing straight into the final-size canvas
-async function upscale(s,src,tile,scale,onp){
-  const w=src.width,h=src.height,P=16,sc=src.getContext('2d'),inN=s.inputNames[0],outN=s.outputNames[0];
-  const out=document.createElement('canvas');out.width=w*scale;out.height=h*scale;const oc=out.getContext('2d');oc.imageSmoothingQuality='high';
-  const tc=document.createElement('canvas'),tcx=tc.getContext('2d'),nx=Math.ceil(w/tile),ny=Math.ceil(h/tile);let n=0;
+// Auto model: quick look at the image to tell illustrations from photos
+function classify(it){
+  const c=document.createElement('canvas'),k=Math.min(1,96/Math.max(it.w,it.h));c.width=Math.max(8,Math.round(it.w*k));c.height=Math.max(8,Math.round(it.h*k));
+  const x=c.getContext('2d');x.drawImage(it.im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height).data,m=new Map();
+  for(let i=0;i<d.length;i+=4){const q=(d[i]>>4)<<8|(d[i+1]>>4)<<4|d[i+2]>>4;m.set(q,(m.get(q)||0)+1)}
+  const top=[...m.values()].sort((a,b)=>b-a).slice(0,8).reduce((a,b)=>a+b,0)/(d.length/4);
+  return(m.size<170||top>.6)?'art':'photo';
+}
+const modelOf=it=>S.md==='auto'?(it.auto||(it.auto=classify(it))):S.md;
+
+// tiled Real-ESRGAN: every tile has the same size, edges are replicated (no seams, no shape recompiles)
+async function upscale(E,src,ts,scale,tta,onp){
+  const TW=ts.w,TH=ts.h,P=Math.min(16,Math.floor(Math.min(TW,TH)/4)),IW=TW-2*P,IH=TH-2*P,w=src.width,h=src.height,
+    sd=src.getContext('2d').getImageData(0,0,w,h).data,pl=TW*TH,OW=TW*4,opl=OW*TH*4,f=new Float32Array(3*pl),g=tta?new Float32Array(3*pl):null,
+    out=document.createElement('canvas');out.width=w*scale;out.height=h*scale;
+  const oc=out.getContext('2d');oc.imageSmoothingQuality='high';const tc=document.createElement('canvas'),tcx=tc.getContext('2d'),nx=Math.ceil(w/IW),ny=Math.ceil(h/IH);let n=0;
   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
-    const x0=i*tile,y0=j*tile,tw=Math.min(tile,w-x0),th=Math.min(tile,h-y0),sx=Math.max(0,x0-P),sy=Math.max(0,y0-P),
-      iw=Math.min(w,x0+tw+P)-sx,ih=Math.min(h,y0+th+P)-sy,d=sc.getImageData(sx,sy,iw,ih).data,pl=iw*ih,f=new Float32Array(3*pl);
-    for(let k=0;k<pl;k++){f[k]=d[k*4]/255;f[pl+k]=d[k*4+1]/255;f[2*pl+k]=d[k*4+2]/255}
-    const r=await s.run({[inN]:new ort.Tensor('float32',f,[1,3,ih,iw])}),o=r[outN].data,ow=iw*4,opl=ow*ih*4,cx=(x0-sx)*4,cy=(y0-sy)*4,cw=tw*4,ch=th*4;
-    tc.width=cw;tc.height=ch;const id=tcx.createImageData(cw,ch),od=id.data;
-    for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const a=(cy+y)*ow+cx+x,b=(y*cw+x)*4;od[b]=o[a]*255;od[b+1]=o[opl+a]*255;od[b+2]=o[2*opl+a]*255;od[b+3]=255}
-    tcx.putImageData(id,0,0);oc.drawImage(tc,0,0,cw,ch,x0*scale,y0*scale,tw*scale,th*scale);
-    r[outN].dispose&&r[outN].dispose();onp(++n/(nx*ny));await tick();
+    const x0=i*IW,y0=j*IH,tw=Math.min(IW,w-x0),th=Math.min(IH,h-y0);
+    for(let y=0;y<TH;y++){const yy=Math.min(h-1,Math.max(0,y0-P+y));for(let x=0;x<TW;x++){const xx=Math.min(w-1,Math.max(0,x0-P+x)),s=(yy*w+xx)*4,k=y*TW+x;f[k]=sd[s]/255;f[pl+k]=sd[s+1]/255;f[2*pl+k]=sd[s+2]/255}}
+    let o=await inferSafe(E,f,TW,TH);
+    if(tta){o=new Float32Array(o);
+      for(let c=0;c<3;c++)for(let y=0;y<TH;y++)for(let x=0;x<TW;x++)g[c*pl+y*TW+x]=f[c*pl+y*TW+TW-1-x];
+      const o2=await inferSafe(E,g,TW,TH);
+      for(let c=0;c<3;c++)for(let y=0;y<TH*4;y++){const r=c*opl+y*OW;for(let x=0;x<OW;x++)o[r+x]=(o[r+x]+o2[r+OW-1-x])/2}}
+    const cx=P*4,cy=P*4,cw=tw*4,ch=th*4;tc.width=cw;tc.height=ch;const id=tcx.createImageData(cw,ch),od=id.data;
+    for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const a=(cy+y)*OW+cx+x,b=(y*cw+x)*4;od[b]=o[a]*255;od[b+1]=o[opl+a]*255;od[b+2]=o[2*opl+a]*255;od[b+3]=255}
+    tcx.putImageData(id,0,0);oc.drawImage(tc,0,0,cw,ch,x0*scale,y0*scale,tw*scale,th*scale);onp(++n/(nx*ny));await tick();
   }
   return out;
 }
 
-async function one(it,s,idx,total,t0){
+async function one(it,E,model,idx,total,t0){
   let w=it.w,h=it.h,sc=S.sc;
   if(w*h*sc*sc>MAX_OUT){const k=Math.sqrt(MAX_OUT/(sc*sc*w*h));w=Math.floor(w*k);h=Math.floor(h*k);toast('Large image: input reduced to fit browser memory')}
   const c0=document.createElement('canvas');c0.width=w;c0.height=h;const x0=c0.getContext('2d');x0.drawImage(it.im,0,0,w,h);
-  let alpha=false;if(it.f.type!=='image/jpeg'){const d=x0.getImageData(0,0,w,h).data;for(let i=3;i<d.length;i+=4*7)if(d[i]<250){alpha=true;break}}
+  let alpha=false;if(it.f.type!=='image/jpeg'){const d=x0.getImageData(0,0,w,h).data;for(let i=3;i<d.length;i+=28)if(d[i]<250){alpha=true;break}}
   const src=document.createElement('canvas');src.width=w;src.height=h;const sx=src.getContext('2d');sx.fillStyle='#fff';sx.fillRect(0,0,w,h);sx.drawImage(c0,0,0);
-  const tile=S.tile||(navigator.gpu?(S.md==='fast'?192:128):64);
-  let out=await upscale(s,src,tile,sc,p=>{const g=(idx+p)/total;prog(g);const el=(performance.now()-t0)/1000;
-    info(`Upscaling ${idx+1} of ${total}… ${Math.round(p*100)}%`,g>.03?`~${Math.max(1,Math.round(el/g-el))}s left`:'')});
+  const inner=S.tile||(E.eps[0]==='webgpu'?112:64);let ts=E.fixed||{w:inner+32,h:inner+32};
+  if(E.cal!==ts.w+'x'+ts.h){ts=await calibrate(E,ts);E.cal=ts.w+'x'+ts.h}
+  const out=await upscale(E,src,ts,sc,S.tta,p=>{const g=(idx+p)/total;prog(g);const el=(performance.now()-t0)/1000;
+    info(`Upscaling ${idx+1} of ${total} · ${NAMES[model]}… ${Math.round(p*100)}%`,g>.03?`~${Math.max(1,Math.round(el/g-el))}s left`:'')});
   const fin=document.createElement('canvas');fin.width=out.width;fin.height=out.height;const fx=fin.getContext('2d');
   if(S.fm==='image/jpeg'){fx.fillStyle='#fff';fx.fillRect(0,0,fin.width,fin.height)}
   fx.drawImage(out,0,0);
   if(alpha&&S.fm!=='image/jpeg'){const m=document.createElement('canvas');m.width=fin.width;m.height=fin.height;const mx=m.getContext('2d');mx.imageSmoothingQuality='high';mx.drawImage(c0,0,0,m.width,m.height);fx.globalCompositeOperation='destination-in';fx.drawImage(m,0,0)}
   const blob=await new Promise(r=>fin.toBlob(r,S.fm,+$('q').value/100));
-  it.res&&URL.revokeObjectURL(it.res);Object.assign(it,{blob,res:URL.createObjectURL(blob),ow:fin.width,oh:fin.height,sc,ext:{'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[blob.type]||'png'});
+  it.res&&URL.revokeObjectURL(it.res);Object.assign(it,{blob,res:URL.createObjectURL(blob),ow:fin.width,oh:fin.height,sc,model,tta:S.tta,ext:{'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[blob.type]||'png'});
 }
 
 $('go').onclick=async()=>{
-  if(busy||!items.length)return;busy=true;$('go').disabled=true;$('pg').style.display='block';prog(0);
-  const file=FILES[S.md==='fast'?S.dn:S.md];
-  try{
-    const s=await getSession(file),t0=performance.now();
-    for(let i=0;i<items.length;i++){const it=items[i];it.st='run';select(i);
-      try{await one(it,s,i,items.length,t0);it.st='done'}catch(e){console.error(e);it.st='err';toast(`${it.name}: ${e.message||'failed'}. Try a smaller tile or the Fast model.`,true)}
-      select(i);if(it.st==='done')reveal()}
-    prog(1);toast('Done ✨');
-  }catch(e){console.error(e);toast(e.message||'Something went wrong',true)}
-  setTimeout(()=>$('pg').style.display='none',900);busy=false;$('go').disabled=false;renderQ();
+  if(busy||!items.length)return;busy=true;$('go').disabled=true;$('pg').style.display='block';$('log').textContent='';prog(0);
+  const t0=performance.now();let ok=0;
+  for(let i=0;i<items.length;i++){const it=items[i];it.st='run';select(i);
+    try{const m=modelOf(it),E=await getSession(FILES[m==='fast'?S.dn:m]);await one(it,E,m,i,items.length,t0);it.st='done';ok++}
+    catch(e){console.error(e);it.st='err';const msg=`${it.name}: ${e&&e.message||e}`;$('log').textContent=msg;toast(msg.slice(0,150),true)}
+    select(i);if(it.st==='done')reveal()}
+  prog(1);if(ok)toast('Done ✨');
+  setTimeout(()=>$('pg').style.display='none',ok?900:15000);busy=false;$('go').disabled=false;renderQ();
 };
 const save=it=>{const a=document.createElement('a');a.href=it.res;a.download=`${it.name}-x${it.sc}.${it.ext}`;a.click()};
 $('dl').onclick=()=>items[cur]?.blob&&save(items[cur]);
@@ -263,3 +308,4 @@ $('dla').onclick=async()=>{for(const it of items)if(it.blob){save(it);await new 
 </script>
 </body>
 </html>
+ 
